@@ -137,5 +137,24 @@ void AActionSandboxCharacter::DoJumpEnd()
 
 void AActionSandboxCharacter::Attack(const FInputActionValue& Value)
 {
-	UE_LOG(LogActionSandbox, Warning, TEXT("Swing sword!"));
+	if (bIsAttacking || !AttackMontage || GetCharacterMovement()->IsFalling())
+	{
+		return;
+	}
+
+	UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
+	if (AnimInstance)
+	{
+		bIsAttacking = true;
+		PlayAnimMontage(AttackMontage);
+
+		FOnMontageEnded EndDelegate;
+		EndDelegate.BindUObject(this, &AActionSandboxCharacter::OnAttackMontageEnded);
+		AnimInstance->Montage_SetEndDelegate(EndDelegate, AttackMontage);
+	}
+}
+
+void AActionSandboxCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted)
+{
+	bIsAttacking = false;
 }

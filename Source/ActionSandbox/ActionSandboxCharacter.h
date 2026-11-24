@@ -53,6 +53,16 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	UInputAction* AttackAction;
 
+	//** Attack Animation Montage */
+	UPROPERTY(EditAnywhere, Category = "Combat")
+	UAnimMontage* AttackMontage;
+
+	//** True if the character is executing an attack animation */
+	bool bIsAttacking = false;
+
+	/** Callback triggered automatically when AttackMontage finishes */
+	void OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted);
+
 public:
 
 	/** Constructor */
