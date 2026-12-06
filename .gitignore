@@ -83,3 +83,14 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+*.iml
+
+# Unreal Engine 5 extra local caches
+.uet/
+.ue/
+DerivedDataCache/
+**/DerivedDataCache/
