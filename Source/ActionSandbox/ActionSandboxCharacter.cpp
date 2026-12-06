@@ -11,6 +11,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
 #include "ActionSandbox.h"
+#include "DrawDebugHelpers.h"
 
 AActionSandboxCharacter::AActionSandboxCharacter()
 {
@@ -147,6 +148,7 @@ void AActionSandboxCharacter::Attack(const FInputActionValue& Value)
 	{
 		bIsAttacking = true;
 		PlayAnimMontage(AttackMontage);
+		// PerformAttackTrace();
 
 		FOnMontageEnded EndDelegate;
 		EndDelegate.BindUObject(this, &AActionSandboxCharacter::OnAttackMontageEnded);
@@ -157,4 +159,57 @@ void AActionSandboxCharacter::Attack(const FInputActionValue& Value)
 void AActionSandboxCharacter::OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted)
 {
 	bIsAttacking = false;
+	HitActors.Empty();
+}
+
+void AActionSandboxCharacter::PerformAttackTrace(const FVector& Start, const FVector& End)
+{
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	const float TraceDistance = FVector::Dist(Start, End);
+	const FVector Direction = (End - Start).GetSafeNormal();
+	const FVector Center = (Start + End) * 0.5f;
+	const float HalfHeight = (TraceDistance * 0.5f) + AttackRadius;
+	const FQuat Rotation = Direction.IsNearlyZero() ? FQuat::Identity : FRotationMatrix::MakeFromZ(Direction).ToQuat();
+
+	const FCollisionShape SphereShape = FCollisionShape::MakeSphere(AttackRadius);
+
+	FCollisionQueryParams QueryParams;
+	QueryParams.AddIgnoredActor(this);
+
+	TArray<FHitResult> HitResults;
+	const bool bHit = World->SweepMultiByChannel(
+		HitResults,
+		Start,
+		End,
+		FQuat::Identity,
+		ECC_Attack,
+		SphereShape,
+		QueryParams
+	);
+
+	if (bDrawDebugAttack)
+	{
+		const FColor TraceColor = bHit ? FColor::Red : FColor::Green;
+		DrawDebugCapsule(World, Center, HalfHeight, AttackRadius, Rotation, TraceColor, false, 1.5f);
+	}
+
+	for (const FHitResult& Hit : HitResults)
+	{
+		AActor* HitActor = Hit.GetActor();
+
+		if (HitActor && !HitActors.Contains(HitActor))
+		{
+			HitActors.Add(HitActor);
+
+			if (GEngine)
+			{
+				GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Yellow, HitActor->GetName());
+			}
+		}
+	}
 }

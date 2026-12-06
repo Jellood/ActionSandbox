@@ -13,7 +13,7 @@ class UInputAction;
 struct FInputActionValue;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
-
+#define ECC_Attack ECC_GameTraceChannel1
 /**
  *  A simple player-controllable third person character
  *  Implements a controllable orbiting camera
@@ -57,6 +57,18 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Combat")
 	UAnimMontage* AttackMontage;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	float AttackRange = 120.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	float AttackRadius = 45.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	bool bDrawDebugAttack = true;
+
+	UPROPERTY()
+	TSet<TWeakObjectPtr<AActor>> HitActors;
+
 	//** True if the character is executing an attack animation */
 	bool bIsAttacking = false;
 
@@ -67,6 +79,9 @@ public:
 
 	/** Constructor */
 	AActionSandboxCharacter();
+
+	UFUNCTION(BlueprintCallable, Category = "Combat")
+	void PerformAttackTrace(const FVector& Start, const FVector& End);
 
 protected:
 
