@@ -15,13 +15,53 @@
 			]
 		}
 	],
-  "Plugins": [
+	"Plugins": [
 		{
-			"Name": "GameplayStateTree",
+			"Name": "ActorLayerUtilities",
 			"Enabled": false
 		},
 		{
-			"Name": "ConsoleVariables",
+			"Name": "AlembicImporter",
+			"Enabled": false
+		},
+		{
+			"Name": "AndroidDeviceProfileSelector",
+			"Enabled": false
+		},
+		{
+			"Name": "AndroidMedia",
+			"Enabled": false
+		},
+		{
+			"Name": "AndroidMoviePlayer",
+			"Enabled": false
+		},
+		{
+			"Name": "AndroidPermission",
+			"Enabled": false
+		},
+		{
+			"Name": "AnimationSharing",
+			"Enabled": false
+		},
+		{
+			"Name": "AnimatorKit",
+			"Enabled": false
+		},
+		{
+			"Name": "AppleImageUtils",
+			"Enabled": false
+		},
+		{
+			"Name": "AppleMoviePlayer",
+			"Enabled": false
+		},
+		{
+			"Name": "ArchVisCharacter",
+			"Enabled": false
+		},
+		{
+			"Name": "AvfMedia",
 			"Enabled": false
 		},
 		{
@@ -29,19 +69,23 @@
 			"Enabled": false
 		},
 		{
-			"Name": "Fab",
+			"Name": "Buoyancy",
 			"Enabled": false
 		},
 		{
-			"Name": "MetaHumanSDK",
+			"Name": "CLionSourceCodeAccess",
 			"Enabled": false
 		},
 		{
-			"Name": "EOSShared",
+			"Name": "CableComponent",
 			"Enabled": false
 		},
 		{
-			"Name": "RigLogic",
+			"Name": "CameraCalibrationCore",
+			"Enabled": false
+		},
+		{
+			"Name": "ChangelistReview",
 			"Enabled": false
 		},
 		{
@@ -65,7 +109,67 @@
 			"Enabled": false
 		},
 		{
+			"Name": "CodeLiteSourceCodeAccess",
+			"Enabled": false
+		},
+		{
+			"Name": "CompositeCore",
+			"Enabled": false
+		},
+		{
+			"Name": "ConsoleVariables",
+			"Enabled": false
+		},
+		{
+			"Name": "ControlRigModules",
+			"Enabled": false
+		},
+		{
+			"Name": "CustomMeshComponent",
+			"Enabled": false
+		},
+		{
+			"Name": "DumpGPUServices",
+			"Enabled": false
+		},
+		{
+			"Name": "EOSShared",
+			"Enabled": false
+		},
+		{
+			"Name": "EditorTelemetry",
+			"Enabled": false
+		},
+		{
+			"Name": "EnvironmentQueryEditor",
+			"Enabled": false
+		},
+		{
+			"Name": "ExampleDeviceProfileSelector",
+			"Enabled": false
+		},
+		{
+			"Name": "Fab",
+			"Enabled": false
+		},
+		{
+			"Name": "FacialAnimation",
+			"Enabled": false
+		},
+		{
+			"Name": "FastBuildController",
+			"Enabled": false
+		},
+		{
 			"Name": "Fracture",
+			"Enabled": false
+		},
+		{
+			"Name": "GLTFExporter",
+			"Enabled": false
+		},
+		{
+			"Name": "GameplayStateTree",
 			"Enabled": false
 		},
 		{
@@ -73,11 +177,31 @@
 			"Enabled": false
 		},
 		{
-			"Name": "Water",
+			"Name": "GeometryMode",
 			"Enabled": false
 		},
 		{
-			"Name": "Buoyancy",
+			"Name": "GoogleCloudMessaging",
+			"Enabled": false
+		},
+		{
+			"Name": "GooglePAD",
+			"Enabled": false
+		},
+		{
+			"Name": "IOSDeviceProfileSelector",
+			"Enabled": false
+		},
+		{
+			"Name": "ImgMedia",
+			"Enabled": false
+		},
+		{
+			"Name": "InterchangeTests",
+			"Enabled": false
+		},
+		{
+			"Name": "KDevelopSourceCodeAccess",
 			"Enabled": false
 		},
 		{
@@ -85,7 +209,51 @@
 			"Enabled": false
 		},
 		{
-			"Name": "PCG",
+			"Name": "LauncherChunkInstaller",
+			"Enabled": false
+		},
+		{
+			"Name": "LightMixer",
+			"Enabled": false
+		},
+		{
+			"Name": "LinuxDeviceProfileSelector",
+			"Enabled": false
+		},
+		{
+			"Name": "LocationServicesBPLibrary",
+			"Enabled": false
+		},
+		{
+			"Name": "MediaCompositing",
+			"Enabled": false
+		},
+		{
+			"Name": "MediaPlate",
+			"Enabled": false
+		},
+		{
+			"Name": "MediaPlayerEditor",
+			"Enabled": false
+		},
+		{
+			"Name": "MeshPainting",
+			"Enabled": false
+		},
+		{
+			"Name": "MetaHumanSDK",
+			"Enabled": false
+		},
+		{
+			"Name": "MobileLauncherProfileWizard",
+			"Enabled": false
+		},
+		{
+			"Name": "MobilePatchingUtils",
+			"Enabled": false
+		},
+		{
+			"Name": "MovieRenderPipeline",
 			"Enabled": false
 		},
 		{
@@ -105,119 +273,7 @@
 			"Enabled": false
 		},
 		{
-			"Name": "CameraCalibrationCore",
-			"Enabled": false
-		},
-		{
-			"Name": "MediaPlate",
-			"Enabled": false
-		},
-		{
-			"Name": "CompositeCore",
-			"Enabled": false
-		},
-		{
-			"Name": "MovieRenderPipeline",
-			"Enabled": false
-		},
-		{
-			"Name": "ImgMedia",
-			"Enabled": false
-		},
-		{
-			"Name": "MediaCompositing",
-			"Enabled": false
-		},
-		{
-			"Name": "MediaPlayerEditor",
-			"Enabled": false
-		},
-		{
-			"Name": "WmfMedia",
-			"Enabled": false
-		},
-		{
-			"Name": "AvfMedia",
-			"Enabled": false
-		},
-		{
-			"Name": "WebMMedia",
-			"Enabled": false
-		},
-		{
-			"Name": "WebMMoviePlayer",
-			"Enabled": false
-		},
-		{
-			"Name": "AnimatorKit",
-			"Enabled": false
-		},
-		{
-			"Name": "ControlRigModules",
-			"Enabled": false
-		},
-		{
-			"Name": "FacialAnimation",
-			"Enabled": false
-		},
-		{
-			"Name": "AlembicImporter",
-			"Enabled": false
-		},
-		{
-			"Name": "SpeedTreeImporter",
-			"Enabled": false
-		},
-		{
-			"Name": "InterchangeTests",
-			"Enabled": false
-		},
-		{
-			"Name": "GLTFExporter",
-			"Enabled": false
-		},
-		{
-			"Name": "Paper2D",
-			"Enabled": false
-		},
-		{
-			"Name": "GeometryMode",
-			"Enabled": false
-		},
-		{
-			"Name": "MeshPainting",
-			"Enabled": false
-		},
-		{
-			"Name": "UVEditor",
-			"Enabled": false
-		},
-		{
-			"Name": "CustomMeshComponent",
-			"Enabled": false
-		},
-		{
-			"Name": "CableComponent",
-			"Enabled": false
-		},
-		{
-			"Name": "ArchVisCharacter",
-			"Enabled": false
-		},
-		{
-			"Name": "ActorLayerUtilities",
-			"Enabled": false
-		},
-		{
-			"Name": "LightMixer",
-			"Enabled": false
-		},
-		{
-			"Name": "EnvironmentQueryEditor",
-			"Enabled": false
-		},
-		{
-			"Name": "OodleNetwork",
+			"Name": "NullSourceCodeAccess",
 			"Enabled": false
 		},
 		{
@@ -233,14 +289,6 @@
 			"Enabled": false
 		},
 		{
-			"Name": "OnlineSubsystemNull",
-			"Enabled": false
-		},
-		{
-			"Name": "OnlineSubsystemUtils",
-			"Enabled": false
-		},
-		{
 			"Name": "OnlineSubsystemGooglePlay",
 			"Enabled": false
 		},
@@ -249,99 +297,23 @@
 			"Enabled": false
 		},
 		{
-			"Name": "LauncherChunkInstaller",
+			"Name": "OnlineSubsystemNull",
 			"Enabled": false
 		},
 		{
-			"Name": "UdpMessaging",
+			"Name": "OnlineSubsystemUtils",
 			"Enabled": false
 		},
 		{
-			"Name": "TcpMessaging",
+			"Name": "OodleNetwork",
 			"Enabled": false
 		},
 		{
-			"Name": "AndroidDeviceProfileSelector",
+			"Name": "PCG",
 			"Enabled": false
 		},
 		{
-			"Name": "AndroidMedia",
-			"Enabled": false
-		},
-		{
-			"Name": "AndroidMoviePlayer",
-			"Enabled": false
-		},
-		{
-			"Name": "AndroidPermission",
-			"Enabled": false
-		},
-		{
-			"Name": "IOSDeviceProfileSelector",
-			"Enabled": false
-		},
-		{
-			"Name": "AppleMoviePlayer",
-			"Enabled": false
-		},
-		{
-			"Name": "AppleImageUtils",
-			"Enabled": false
-		},
-		{
-			"Name": "LinuxDeviceProfileSelector",
-			"Enabled": false
-		},
-		{
-			"Name": "ExampleDeviceProfileSelector",
-			"Enabled": false
-		},
-		{
-			"Name": "LocationServicesBPLibrary",
-			"Enabled": false
-		},
-		{
-			"Name": "MobilePatchingUtils",
-			"Enabled": false
-		},
-		{
-			"Name": "MobileLauncherProfileWizard",
-			"Enabled": false
-		},
-		{
-			"Name": "GooglePAD",
-			"Enabled": false
-		},
-		{
-			"Name": "GoogleCloudMessaging",
-			"Enabled": false
-		},
-		{
-			"Name": "SignificanceManager",
-			"Enabled": false
-		},
-		{
-			"Name": "AnimationSharing",
-			"Enabled": false
-		},
-		{
-			"Name": "PixWinPlugin",
-			"Enabled": false
-		},
-		{
-			"Name": "DumpGPUServices",
-			"Enabled": false
-		},
-		{
-			"Name": "RenderDocPlugin",
-			"Enabled": false
-		},
-		{
-			"Name": "EditorTelemetry",
-			"Enabled": false
-		},
-		{
-			"Name": "RuntimeTelemetry",
+			"Name": "Paper2D",
 			"Enabled": false
 		},
 		{
@@ -349,7 +321,31 @@
 			"Enabled": false
 		},
 		{
+			"Name": "PixWinPlugin",
+			"Enabled": false
+		},
+		{
 			"Name": "PlasticSourceControl",
+			"Enabled": false
+		},
+		{
+			"Name": "RenderDocPlugin",
+			"Enabled": false
+		},
+		{
+			"Name": "RigLogic",
+			"Enabled": false
+		},
+		{
+			"Name": "RuntimeTelemetry",
+			"Enabled": false
+		},
+		{
+			"Name": "SignificanceManager",
+			"Enabled": false
+		},
+		{
+			"Name": "SpeedTreeImporter",
 			"Enabled": false
 		},
 		{
@@ -357,23 +353,19 @@
 			"Enabled": false
 		},
 		{
-			"Name": "ChangelistReview",
+			"Name": "TcpMessaging",
 			"Enabled": false
 		},
 		{
-			"Name": "CLionSourceCodeAccess",
+			"Name": "UObjectPlugin",
 			"Enabled": false
 		},
 		{
-			"Name": "CodeLiteSourceCodeAccess",
+			"Name": "UVEditor",
 			"Enabled": false
 		},
 		{
-			"Name": "KDevelopSourceCodeAccess",
-			"Enabled": false
-		},
-		{
-			"Name": "NullSourceCodeAccess",
+			"Name": "UdpMessaging",
 			"Enabled": false
 		},
 		{
@@ -381,11 +373,23 @@
 			"Enabled": false
 		},
 		{
-			"Name": "XCodeSourceCodeAccess",
+			"Name": "Water",
 			"Enabled": false
 		},
 		{
-			"Name": "FastBuildController",
+			"Name": "WebMMedia",
+			"Enabled": false
+		},
+		{
+			"Name": "WebMMoviePlayer",
+			"Enabled": false
+		},
+		{
+			"Name": "WmfMedia",
+			"Enabled": false
+		},
+		{
+			"Name": "XCodeSourceCodeAccess",
 			"Enabled": false
 		},
 		{
@@ -393,7 +397,7 @@
 			"Enabled": false
 		},
 		{
-			"Name": "UObjectPlugin",
+			"Name": "AndroidFileServer",
 			"Enabled": false
 		}
 	],

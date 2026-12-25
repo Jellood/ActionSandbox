@@ -1,4 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+// Copyright Epic Games, Inc. All Rights Reserved.
 
 #pragma once
 
@@ -7,15 +7,16 @@
 #include "AnimNotifyState_AttackTrace.generated.h"
 
 /**
- *
+ *  AnimNotifyState that performs continuous socket-based melee traces between animation frames
  */
-UCLASS()
+UCLASS(meta = (DisplayName = "Attack Trace"))
 class ACTIONSANDBOX_API UAnimNotifyState_AttackTrace : public UAnimNotifyState
 {
 	GENERATED_BODY()
 
 public:
 
+	/** Socket on the skeletal mesh used to track the attack trajectory */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	FName SocketName = FName("hand_r");
 
@@ -25,5 +26,6 @@ public:
 
 private:
 
-	FVector PreviousSocketLocation;
+	/** Per-mesh socket positions from the previous frame to prevent cross-actor state corruption */
+	TMap<TWeakObjectPtr<USkeletalMeshComponent>, FVector> PreviousSocketLocations;
 };

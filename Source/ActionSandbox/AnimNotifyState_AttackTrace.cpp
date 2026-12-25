@@ -1,5 +1,4 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
+// Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "AnimNotifyState_AttackTrace.h"
 #include "ActionSandboxCharacter.h"
@@ -8,9 +7,9 @@ void UAnimNotifyState_AttackTrace::NotifyBegin(USkeletalMeshComponent* MeshComp,
 {
 	Super::NotifyBegin(MeshComp, Animation, TotalDuration, EventReference);
 
-	if (MeshComp)
+	if (MeshComp && MeshComp->DoesSocketExist(SocketName))
 	{
-		PreviousSocketLocation = MeshComp->GetSocketLocation(SocketName);
+		PreviousSocketLocations.Add(MeshComp, MeshComp->GetSocketLocation(SocketName));
 	}
 }
 
@@ -18,18 +17,33 @@ void UAnimNotifyState_AttackTrace::NotifyTick(USkeletalMeshComponent* MeshComp, 
 {
 	Super::NotifyTick(MeshComp, Animation, FrameDeltaTime, EventReference);
 
-	if (!MeshComp) return;
+	if (!MeshComp || !MeshComp->DoesSocketExist(SocketName))
+	{
+		return;
+	}
 
-	AActionSandboxCharacter* Character = Cast<AActionSandboxCharacter>(MeshComp->GetOwner());
-	if (Character)
+	if (AActionSandboxCharacter* Character = Cast<AActionSandboxCharacter>(MeshComp->GetOwner()))
 	{
 		const FVector CurrentSocketLocation = MeshComp->GetSocketLocation(SocketName);
-		Character->PerformAttackTrace(PreviousSocketLocation, CurrentSocketLocation);
-		PreviousSocketLocation = CurrentSocketLocation;
+
+		if (FVector* PrevLocation = PreviousSocketLocations.Find(MeshComp))
+		{
+			Character->PerformAttackTrace(*PrevLocation, CurrentSocketLocation);
+			*PrevLocation = CurrentSocketLocation;
+		}
+		else
+		{
+			PreviousSocketLocations.Add(MeshComp, CurrentSocketLocation);
+		}
 	}
 }
 
 void UAnimNotifyState_AttackTrace::NotifyEnd(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, const FAnimNotifyEventReference& EventReference)
 {
 	Super::NotifyEnd(MeshComp, Animation, EventReference);
+
+	if (MeshComp)
+	{
+		PreviousSocketLocations.Remove(MeshComp);
+	}
 }

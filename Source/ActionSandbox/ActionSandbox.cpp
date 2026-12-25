@@ -3,6 +3,6 @@
 #include "ActionSandbox.h"
 #include "Modules/ModuleManager.h"
 
-IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, ActionSandbox, "ActionSandbox" );
+IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, ActionSandbox, "ActionSandbox");
 
-DEFINE_LOG_CATEGORY(LogActionSandbox)
+DEFINE_LOG_CATEGORY(LogActionSandbox);

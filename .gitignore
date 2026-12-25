@@ -14,6 +14,9 @@
 *.slnx
 .vsconfig
 
+# Shader tools config
+shadertoolsconfig.json
+
 # Compiled Object files
 *.slo
 *.lo
@@ -53,6 +56,9 @@
 SourceArt/**/*.png
 SourceArt/**/*.tga
 
+# Project Thumbnail in root
+/*.png
+
 # Binary Files
 Binaries/*
 Plugins/**/Binaries/*
@@ -83,14 +89,15 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+DerivedDataCache/
+**/DerivedDataCache/
 
 # JetBrains Rider
 .idea/
 *.sln.iml
 *.iml
+*.DotSettings.user
 
 # Unreal Engine 5 extra local caches
 .uet/
 .ue/
-DerivedDataCache/
-**/DerivedDataCache/

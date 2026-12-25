@@ -15,10 +15,7 @@ class AActionSandboxGameMode : public AGameModeBase
 	GENERATED_BODY()
 
 public:
-	
+
 	/** Constructor */
 	AActionSandboxGameMode();
 };
-
-
-
