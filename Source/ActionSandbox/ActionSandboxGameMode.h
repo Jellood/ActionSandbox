@@ -9,13 +9,12 @@
 /**
  *  Simple GameMode for a third person game
  */
-UCLASS(abstract)
+UCLASS(Abstract)
 class AActionSandboxGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 
 public:
-
 	/** Constructor */
 	AActionSandboxGameMode();
 };

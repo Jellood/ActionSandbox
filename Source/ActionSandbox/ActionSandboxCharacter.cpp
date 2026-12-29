@@ -10,6 +10,7 @@
 #include "InputActionValue.h"
 #include "ActionSandbox.h"
 #include "DrawDebugHelpers.h"
+#include "Kismet/GameplayStatics.h"
 
 AActionSandboxCharacter::AActionSandboxCharacter()
 {
@@ -168,6 +169,13 @@ void AActionSandboxCharacter::PerformAttackTrace(const FVector& Start, const FVe
 		if (HitActor && !HitActors.Contains(HitActor))
 		{
 			HitActors.Add(HitActor);
+			UGameplayStatics::ApplyDamage(
+				HitActor,
+				AttackDamage,
+				GetController(),
+				this,
+				UDamageType::StaticClass()
+			);
 
 			if (GEngine)
 			{

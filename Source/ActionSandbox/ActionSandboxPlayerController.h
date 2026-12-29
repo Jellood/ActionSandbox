@@ -12,7 +12,7 @@ class UInputMappingContext;
  *  Basic PlayerController class for a third person game
  *  Manages input mappings
  */
-UCLASS(abstract)
+UCLASS(Abstract)
 class AActionSandboxPlayerController : public APlayerController
 {
 	GENERATED_BODY()

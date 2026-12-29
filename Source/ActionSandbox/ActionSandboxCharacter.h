@@ -17,7 +17,7 @@ struct FInputActionValue;
 /**
  *  Player-controllable third-person character with orbiting camera and melee trace combat
  */
-UCLASS(abstract)
+UCLASS(Abstract)
 class AActionSandboxCharacter : public ACharacter
 {
 	GENERATED_BODY()
@@ -31,7 +31,6 @@ class AActionSandboxCharacter : public ACharacter
 	TObjectPtr<UCameraComponent> FollowCamera;
 
 protected:
-
 	/** Jump Input Action */
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> JumpAction;
@@ -64,15 +63,16 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	bool bDrawDebugAttack = true;
 
+	/** Base damage dealt per melee hit */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	float AttackDamage = 25.0f;
+
 	/** Actors already hit during the current attack montage */
 	UPROPERTY()
 	TSet<TWeakObjectPtr<AActor>> HitActors;
 
 	/** True while an attack montage is actively playing */
 	bool bIsAttacking = false;
-
-	/** Initialize input action bindings */
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	/** Called for movement input */
 	void Move(const FInputActionValue& Value);
@@ -87,9 +87,11 @@ protected:
 	void OnAttackMontageEnded(UAnimMontage* Montage, bool bInterrupted);
 
 public:
-
 	/** Constructor */
 	AActionSandboxCharacter();
+
+	/** Initialize input action bindings */
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	/** Executes a multi-sphere trace between Start and End along the Attack collision channel */
 	UFUNCTION(BlueprintCallable, Category = "Combat")
